@@ -1,0 +1,111 @@
+### Variables
+@base = http://localhost:3001/api
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiZW1haWwiOiJhYXJvbkBnZW9wb2xpdGljYS5jb20iLCJyb2xlIjoiYXV0ZXVyIiwiaWF0IjoxNzc1Mjk3MzM0LCJleHAiOjE3NzU5MDIxMzR9.HLzPt-UokZgssxDuvgFUcuh8Gom-jEKR--c8ns3BAEQ
+
+### AUTH - Inscription
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{
+  "nom": "Aaron Nikiema",
+  "email": "aaron@geopolitica.com",
+  "password": "motdepasse123",
+  "role": "auteur"
+}
+
+###
+
+### AUTH - Connexion
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "aaron@geopolitica.com",
+  "password": "motdepasse123"
+}
+
+### ARTICLES - Recuperer tous les articles
+GET {{base}}/articles
+
+###
+
+### ARTICLES - Recuperer un article par ID
+GET {{base}}/articles/2
+
+###
+
+### ARTICLES - Creer un article (token requis)
+POST {{base}}/articles
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "titre": "L'OTAN face aux nouvelles menaces",
+  "sous_titre": "Nouveaux rapports de force",
+  "extrait": "Une lecture des changements strategiques qui redessinent la securite europeenne.",
+  "auteur": "Aaron Nikiema",
+  "contenu": "Contenu detaille de l'article...",
+  "image_url": "https://images.unsplash.com/photo-1451187580459-43490279c0fa",
+  "region": "Europe",
+  "categorie_id": 1,
+  "featured": true,
+  "statut": "publie"
+}
+
+###
+
+### ARTICLES - Modifier un article (token requis)
+PUT {{base}}/articles/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "titre": "Titre modifie",
+  "sous_titre": "Sous titre modifie",
+  "extrait": "Extrait modifie pour test de mise a jour.",
+  "auteur": "Aaron Nikiema",
+  "contenu": "Contenu modifie...",
+  "image_url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+  "region": "Afrique",
+  "categorie_id": 2,
+  "featured": false,
+  "statut": "publie"
+}
+
+###
+
+### ARTICLES - Supprimer un article (token requis)
+DELETE {{base}}/articles/2
+//Content-Type: application/json
+Authorization: Bearer {{token}}
+
+### CATEGORIES - Recuperer toutes les categories
+GET {{base}}/categories
+
+###
+
+### CATEGORIES - Ajouter une categorie (token requis)
+POST {{base}}/categories
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nom": "Humanitaire",
+  "slug": "humanitaire"
+}
+
+### COMMENTAIRES - Recuperer les commentaires d'un article
+GET {{base}}/commentaires
+
+###
+
+### COMMENTAIRES - Ajouter un commentaire (token requis)
+POST {{base}}/commentaires
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "auteur": "Lecteur Test",
+  "contenu": "Article tres instructif, merci !",
+  "article_id": 3
+}
